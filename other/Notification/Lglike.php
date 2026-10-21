@@ -27,7 +27,7 @@ class Lglike extends AbstractNotificationMessage
 	 */
 	public function getNotificationBody($lang_data, $members)
 	{
-		return $this->_getNotificationStrings('', array('subject' => static::$_type), $members, $this->_task);
+		return $this->_getNotificationStrings('', ['subject' => static::$_type], $members, $this->_task);
 	}
 
 	/**

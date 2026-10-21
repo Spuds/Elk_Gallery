@@ -51,12 +51,12 @@ class LevgalMaintenance implements ScheduledTaskInterface
 				continue;
 			}
 
-			if (strpos($file, 'async_') === 0 && substr($file, -4) === '.dat' && @filemtime($filepath) < $most_recent)
+			if (str_starts_with($file, 'async_') && str_ends_with($file, '.dat') && @filemtime($filepath) < $most_recent)
 			{
 				@unlink($filepath);
 			}
 
-			if (strpos($file, 'album_') === 0 && @filemtime($filepath) < $most_recent)
+			if (str_starts_with($file, 'album_') && @filemtime($filepath) < $most_recent)
 			{
 				@unlink($filepath);
 			}
