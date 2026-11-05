@@ -17,18 +17,17 @@ use Addons\Levertine\Source\Helper\Image;
 class Thumbnail
 {
 	/** @var string */
-	private $file;
-
-	/** @var string */
 	private $ext;
 
 	/** @var Image */
 	private $image;
 
-	public function __construct($filepath)
-	{
-		$this->file = $filepath;
-	}
+	/**
+     * @param string $filepath
+     */
+    public function __construct(private $file)
+    {
+    }
 
 	public function createFromString($string, $mime_type)
 	{

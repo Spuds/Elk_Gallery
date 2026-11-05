@@ -19,15 +19,15 @@ use ElkArte\Helper\Util;
  */
 class Richtext
 {
-	/** @var string */
-	private $form_var;
 	/** @var string  */
 	private $sanitized = '';
 
-	public function __construct($form_var)
-	{
-		$this->form_var = $form_var;
-	}
+	/**
+     * @param string $form_var
+     */
+    public function __construct(private $form_var)
+    {
+    }
 
 	public function getId()
 	{

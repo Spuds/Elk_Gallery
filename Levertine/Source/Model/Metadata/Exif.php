@@ -14,8 +14,6 @@ namespace Addons\Levertine\Source\Model\Metadata;
  */
 class Exif
 {
-	/** @var string */
-	private $file;
 	/** @var array */
 	private $errors;
 	/** @var resource */
@@ -31,9 +29,11 @@ class Exif
 	/** @var ExifTag */
 	private $tag;
 
-	public function __construct($file)
+	/**
+     * @param string $file
+     */
+    public function __construct(private $file)
 	{
-		$this->file = $file;
 		$this->errors = [];
 		$this->data = [];
 

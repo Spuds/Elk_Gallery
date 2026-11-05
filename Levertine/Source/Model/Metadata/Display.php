@@ -18,17 +18,15 @@ use ElkArte\Languages\Txt;
  */
 class Display
 {
-	/** @var array */
-	private $meta;
-
 	/** @var mixed */
 	private $settings;
 
-	public function __construct($meta)
+	/**
+     * @param mixed[] $meta
+     */
+    public function __construct(private $meta)
 	{
 		global $modSettings;
-
-		$this->meta = $meta;
 		Txt::load('Levertine/LevGal-Exif');
 
 		$this->settings = Util::unserialize($modSettings['lgal_metadata']);

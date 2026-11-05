@@ -12,13 +12,12 @@
  */
 class DailyMotion
 {
-	/** @var array|mixed  */
-	private $meta;
-
-	public function __construct($meta = [])
-	{
-		$this->meta = $meta;
-	}
+	/**
+     * @param mixed $meta
+     */
+    public function __construct(private $meta = [])
+    {
+    }
 
 	public function matchURL($url)
 	{

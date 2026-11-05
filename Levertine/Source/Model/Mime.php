@@ -17,17 +17,13 @@ use ElkArte\Helper\FileFunctions;
  */
 class Mime
 {
-	/** @var string */
-	private $filepath;
-
-	/** @var string */
-	private $filename;
-
-	public function __construct($filepath, $filename)
-	{
-		$this->filepath = $filepath;
-		$this->filename = $filename;
-	}
+	/**
+     * @param string $filepath
+     * @param string $filename
+     */
+    public function __construct(private $filepath, private $filename)
+    {
+    }
 
 	/**
 	 * Determines the MIME type of the file associated with the current object.
@@ -74,7 +70,8 @@ class Mime
 		// Lets begin to panic and try an exec call
 		if (function_exists('exec'))
 		{
-			$type = @exec("/usr/bin/file -i -b $this->filepath");
+			$name = escapeshellarg($this->filepath);
+			$type = @exec("/usr/bin/file -i -b $name");
 			if ($type !== false && trim($type) !== '')
 			{
 				return $this->handleResponse($type);

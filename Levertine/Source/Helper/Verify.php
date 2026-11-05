@@ -16,13 +16,12 @@ use ElkArte\VerificationControls\VerificationControlsIntegrate;
  */
 class Verify
 {
-	/** @var int */
-	private $id;
-
-	public function __construct($id)
-	{
-		$this->id = $id;
-	}
+	/**
+     * @param int $id
+     */
+    public function __construct(private $id)
+    {
+    }
 
 	private function initialize($do_test)
 	{

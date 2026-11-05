@@ -17,17 +17,13 @@ use ElkArte\Helper\FileFunctions;
  */
 class Metadata
 {
-	/** @var string */
-	private $file;
-
-	/** @var string */
-	private $filename;
-
-	public function __construct($filepath, $filename)
-	{
-		$this->file = $filepath;
-		$this->filename = $filename;
-	}
+	/**
+     * @param string $filepath
+     * @param string $filename
+     */
+    public function __construct(private $file, private $filename)
+    {
+    }
 
 	public function getMetadata()
 	{

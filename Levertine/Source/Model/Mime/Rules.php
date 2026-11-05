@@ -14,18 +14,16 @@ namespace Addons\Levertine\Source\Model\Mime;
  */
 class Rules
 {
-	/** @var array */
-	private $id3;
 	/** @var mixed|string */
 	private $mime;
-	/** @var string */
-	private $extension;
 
-	public function __construct($id3, $ext)
+	/**
+     * @param mixed[] $id3
+     * @param string $ext
+     */
+    public function __construct(private $id3, private $extension)
 	{
-		$this->id3 = $id3;
-		$this->mime = !empty($id3['mime_type']) ? $id3['mime_type'] : '';
-		$this->extension = $ext;
+		$this->mime = !empty($this->id3['mime_type']) ? $this->id3['mime_type'] : '';
 	}
 
 	public function applyExceptions()
