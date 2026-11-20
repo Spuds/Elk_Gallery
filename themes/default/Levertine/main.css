@@ -1,27 +1,8 @@
-/**
- This is the CSS for Levertine Gallery (LTR) v2.0.0
-**/
 /*
-:root {
-	--shadow-color: rgba(158, 158, 158, .38);
-	--shadow-elevation-low: 0.3px 0.5px 0.7px var(--shadow-color),
-	0.4px 0.8px 1px -1.2px var(--shadow-color),
-	1px 2px 2.5px -2.5px var(--shadow-color);
-	--shadow-elevation-medium: 0.3px 0.5px 0.7px var(--shadow-color),
-	0.8px 1.6px 2px -0.8px var(--shadow-color),
-	2.1px 4.1px 5.2px -1.7px var(--shadow-color),
-	5px 10px 12.6px -2.5px var(--shadow-color);
-	--shadow-elevation-high: 0.3px 0.5px 0.7px var(--shadow-color),
-	1.5px 2.9px 3.7px -0.4px var(--shadow-color),
-	2.7px 5.4px 6.8px -0.7px var(--shadow-color),
-	4.5px 8.9px 11.2px -1.1px var(--shadow-color),
-	7.1px 14.3px 18px -1.4px var(--shadow-color),
-	11.2px 22.3px 28.1px -1.8px var(--shadow-color),
-	17px 33.9px 42.7px -2.1px var(--shadow-color),
-	25px 50px 62.9px -2.5px var(--shadow-color);
-}
-*/
-/* overall container when sidebar is present */
+ * This is the main CSS for Levertine Gallery (LTR) v2.0.0
+ */
+
+/* Overall container when sidebar is present */
 #gallery_contain {
 	font-size: 1em;
 	display: grid;
@@ -37,9 +18,10 @@
 	flex-wrap: wrap;
 	justify-content: flex-end;
 	padding: 2px 5px 2px 2px;
-	border: 1px solid #CCCCCC;
-	border-top-color: #DDDDDD;
-	background: #FAFAFA linear-gradient(to bottom, #FAFAFA, #EBEBEB);
+	border: 1px solid var(--primary_border);
+	border-top-color: var(--primary_border_top);
+	background-color: var(--content_background);
+	background-image: var(--gradient_header);
 	grid-column: main;
 	grid-row: tabs;
 }
@@ -56,10 +38,6 @@
 #item_main, .item_main {
 	grid-column: main;
 	grid-row: container;
-}
-
-.stats {
-	box-sizing: border-box;
 }
 
 .levgal_navigation > .pagesection > .pagelinks {
@@ -113,13 +91,13 @@
 .lgal_attachment_block {
 	display: inline-block;
 	overflow: hidden;
-	max-width: 18rem;
 	min-width: 10rem;
+	max-width: 18rem;
 	margin: 0 .4rem 1.6rem 0;
 	text-align: center;
-	box-shadow: var(--shadow-elevation-low);
-	border: 1px solid #E5E5E5;
+	border: 1px solid var(--primary_border);
 	border-radius: 3px;
+	box-shadow: var(--shadow-elevation-low);
 }
 
 .lgal_attachment_block.centertext {
@@ -203,7 +181,7 @@ dl.album_details dd, dl.album_info dd {
 }
 
 #search_toggle_link {
-	color: var(--contrast_text_compliment);
+	color: var(--contrast_text_complement);
 }
 
 .main_item_container {
@@ -264,7 +242,7 @@ dl.album_details dd, dl.album_info dd {
 	margin-top: 2em;
 	margin-bottom: 0;
 	padding-top: 1em;
-	border-top: 1px solid lightgray;
+	border-top: 1px solid var(--primary_border);
 }
 
 .item_likes, .item_tags {
@@ -279,7 +257,7 @@ dl.album_details dd, dl.album_info dd {
 .item_link.simple {
 	height: 24px;
 	border-radius: 4px;
-	background: #EEEEEE;
+	background: var(--mid_grey_background);
 }
 
 .item_link > a > i.icon-big {
@@ -289,7 +267,7 @@ dl.album_details dd, dl.album_info dd {
 	padding: 1px;
 	opacity: 0.7;
 	border-radius: 50%;
-	background: #FEFEFE;
+	background: var(--primary_content_background);
 }
 
 .item_image {
@@ -300,7 +278,7 @@ dl.album_details dd, dl.album_info dd {
 	text-align: center;
 	vertical-align: bottom;
 	border-radius: 4px;
-	background: #EEEEEE;
+	background: var(--mid_grey_background);
 }
 
 .album_container {
@@ -309,9 +287,9 @@ dl.album_details dd, dl.album_info dd {
 	justify-content: center;
 	padding: 5px 5px 10px 5px;
 	text-align: center;
-	border: 1px solid transparent;
+	border: 1px solid var(--transparent);
 	border-radius: 0 0 5px 5px;
-	background: linear-gradient(#FEFEFE, #FEFEFE) padding-box, linear-gradient(to bottom, #CCCCCC, transparent) border-box;
+	background: linear-gradient(var(--primary_content_background), var(--primary_content_background)) padding-box, linear-gradient(to bottom, var(--primary_border), var(--transparent)) border-box;
 	grid-column: main;
 	grid-row: container;
 	gap: 5px;
@@ -334,7 +312,7 @@ dl.album_details dd, dl.album_info dd {
 
 .album_block_description {
 	font-size: 1em;
-	color: #777777;
+	color: var(--strong_text);
 }
 
 .album_entry {
@@ -361,7 +339,7 @@ dl.album_details dd, dl.album_info dd {
 
 .child_container .child_row:not(:last-child) {
 	padding-bottom: 3px;
-	border-bottom: 1px solid #CCCCCC;
+	border-bottom: 1px solid var(--primary_border);
 }
 
 .album_entry > .well, .album_container > .well, .album_featured.well, .album_placard.well, .album_child.well {
@@ -404,7 +382,7 @@ dl.album_details dd, dl.album_info dd {
 	height: auto;
 }
 
-.album_featured .album_desc  {
+.album_featured .album_desc {
 	display: -webkit-box;
 	overflow: hidden;
 	max-height: 6.5em;
@@ -504,7 +482,7 @@ li.album_hierarchy_compact ul {
 }
 
 .sortable_error {
-	background: #FBE3E4;
+	background: var(--errorbox);
 }
 
 .well > p:not(.errorbox) {
@@ -523,7 +501,7 @@ li.album_hierarchy_compact ul {
 }
 
 .placeholder {
-	outline: 1px dashed #4183C4;
+	outline: 1px dashed var(--infobox_border);
 }
 
 .album_thumb img {
@@ -595,8 +573,8 @@ li.album_hierarchy_compact ul {
 .comment_body {
 	display: table-cell;
 	width: 90%;
-	vertical-align: top;
 	padding-left: 1em;
+	vertical-align: top;
 }
 
 .report_body, .mod_comment {
@@ -613,7 +591,7 @@ li.album_hierarchy_compact ul {
 .comment_time {
 	font-size: 0.8em;
 	margin-bottom: 3px;
-	border-bottom: 1px solid #CCCCCC;
+	border-bottom: 1px solid var(--primary_border);
 }
 
 #thumbs_container {
@@ -807,7 +785,7 @@ ul.lgalactions li a {
 	float: left;
 	width: 200px;
 	margin-top: 6px;
-	border-color: transparent;
+	border-color: var(--transparent);
 }
 
 #progresspc, #total_progresspc {
@@ -827,7 +805,7 @@ td.status #progressbar, td.status #progresspc, #total_progressbar, #total_progre
 
 #dragdroptarget {
 	height: 100px;
-	border: 1px dashed lightgrey;
+	border: 1px dashed var(--primary_border);
 }
 
 #file_queue th {
@@ -941,14 +919,14 @@ td.status #progressbar, td.status #progresspc, #total_progressbar, #total_progre
 }
 
 .dz-table .file-row:first-child > div {
-	border-top: 1px solid #DDDDDD;
+	border-top: 1px solid var(--primary_border_top);
 }
 
 .dz-table .file-row > div {
 	display: table-cell;
 	padding: 8px;
 	vertical-align: top;
-	border-bottom: 1px solid #DDDDDD;
+	border-bottom: 1px solid var(--primary_border_top);
 }
 
 .file-row .dz-remove {
@@ -979,12 +957,12 @@ td.status #progressbar, td.status #progresspc, #total_progressbar, #total_progre
 }
 
 .dropzone .dz-message .dz-button {
-	padding: 0 1rem !important;
-	background: none !important;
 	line-height: 2.5rem !important;
-	box-shadow: none !important;
+	padding: 0 1rem !important;
 	white-space: normal;
 	word-wrap: break-word;
+	background: none !important;
+	box-shadow: none !important;
 }
 
 .dropzone .dz-message .dz-button:hover {
@@ -1019,14 +997,14 @@ td.status #progressbar, td.status #progresspc, #total_progressbar, #total_progre
 	height: 30px;
 	margin-bottom: 10px;
 	border-radius: 4px;
-	background-color: #F5F5F5;
-	background-image: linear-gradient(to bottom, #EBEBEB 0, #F5F5F5 100%);
+	background-color: var(--mid_grey_background);
+	background-image: var(--gradient_header);
 	background-repeat: repeat-x;
 	box-shadow: var(--shadow-elevation-low);
 }
 
 .progress-bar-success {
-	background-image: linear-gradient(to bottom, #5CB85C 0, #449D44 100%);
+	background-image: var(--gradient_bar);
 	background-repeat: repeat-x;
 }
 
@@ -1038,9 +1016,9 @@ td.status #progressbar, td.status #progresspc, #total_progressbar, #total_progre
 	height: 100%;
 	transition: width .6s ease;
 	text-align: center;
-	color: #FFFFFF;
-	background-color: #428BCA;
-	background-image: linear-gradient(to bottom, #428BCA 0, #3071A9 100%);
+	color: var(--contrast_text);
+	background-color: var(--gradient_bar_bottom);
+	background-image: var(--gradient_bar);
 	background-repeat: repeat-x;
 	box-shadow: var(--shadow-elevation-low);
 }
@@ -1210,9 +1188,9 @@ td.status #progressbar, td.status #progresspc, #total_progressbar, #total_progre
 	content: attr(data-details);
 	text-align: center;
 	opacity: 0;
-	border: 1px solid #AAAAAA;
+	border: 1px solid var(--dialog_border);
 	border-radius: 3px;
-	background: #FAFAFA;
+	background: var(--content_background);
 	box-shadow: var(--shadow-elevation-medium);
 }
 
@@ -1247,9 +1225,9 @@ td.status #progressbar, td.status #progresspc, #total_progressbar, #total_progre
 	transform: translateX(50%);
 	text-align: center;
 	white-space: pre;
-	color: #585858;
+	color: var(--body_text);
 	border-radius: 2px;
-	background: #CCCCCC;
+	background: var(--mid_grey_background);
 	box-shadow: var(--shadow-elevation-medium);
 }
 
@@ -1261,10 +1239,10 @@ td.status #progressbar, td.status #progresspc, #total_progressbar, #total_progre
 	width: 0;
 	height: 0;
 	margin-right: -6px;
-	content: '';
-	color: #CCCCCC;
-	border: 6px solid transparent;
-	border-bottom-color: #CCCCCC;
+	content: "";
+	color: var(--mid_grey_background);
+	border: 6px solid var(--transparent);
+	border-bottom-color: var(--mid_grey_background);
 }
 
 .tooltipped:hover::before, .tooltipped:active::before, .tooltipped:focus::before,
@@ -1446,8 +1424,4 @@ td.status #progressbar, td.status #progresspc, #total_progressbar, #total_progre
 	.album_block_nav a {
 		display: block !important;
 	}
-}
-
-/* This one does 320px screens at default font size. */
-@media screen and (max-width: 20em) {
 }

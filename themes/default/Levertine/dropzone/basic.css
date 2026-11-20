@@ -38,7 +38,6 @@
 .dropzone .dz-preview .dz-error-mark, .dropzone .dz-preview .dz-success-mark {
   position: absolute;
   display: none;
-  left: 30px;
   top: 30px;
   width: 54px;
   height: 58px;

@@ -40,7 +40,7 @@ function groups_no_quota(quota_type)
 	{
 		let this_group = ~~group;
 		// Discard craziness and people who can manage the gallery.
-		if (in_array(this_group, managers))
+		if (managers.includes(this_group))
 		{
 			continue;
 		}

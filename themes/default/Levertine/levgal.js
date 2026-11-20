@@ -6,7 +6,6 @@
  * @version 1.2.0 / elkarte
  */
 
-
 /**
  * Expands the ... in the page index by replacing it with page links.
  *

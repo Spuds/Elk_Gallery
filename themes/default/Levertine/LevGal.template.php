@@ -241,7 +241,7 @@ function template_item_list($list)
 		if (!empty($item['item_url']))
 		{
 			// Build the Slideshow
-			if (substr($item['mime_type'],0,6) === 'image/' && $item['extension'] !== 'tif')
+			if (str_starts_with($item['mime_type'], 'image/') && $item['extension'] !== 'tif')
 			{
 				$link = '<a class="linkbutton largetext" href="' . $item['item_url'] . '">'. $txt['lgal_item_info']  . '</a>';
 				$slideshow[] = array(

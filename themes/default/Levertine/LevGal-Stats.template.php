@@ -44,7 +44,7 @@ function template_general_statistics()
 	echo '
 			<li class="flow_hidden" id="top_row">
 				<h3 class="category_header hdicon i-pie-chart">', $txt['levgal_stats_general'], '</h3>
-				<dl class="stats floatleft">';
+				<dl class="stats">';
 
 	foreach ($context['general_stats']['left'] as $key => $value)
 	{
@@ -75,8 +75,8 @@ function template_top_posters_albums()
 
 	echo '
 			<li class="flow_hidden">
-				<h2 class="category_header floatleft hdicon i-upload">', $txt['levgal_stats_top_uploaders'], '</h2>
-				<div class="stats floatleft">
+				<h2 class="category_header hdicon i-upload">', $txt['levgal_stats_top_uploaders'], '</h2>
+				<div class="stats">
 					<canvas id="topPosters"></canvas>
 				</div>';
 
@@ -102,8 +102,8 @@ function template_top_items_comments_views()
 
 	echo '
 			<li class="flow_hidden">
-				<h2 class="category_header floatleft hdicon i-pencil">', $txt['levgal_stats_top_items_comments'], '</h2>
-				<div class="stats floatleft">
+				<h2 class="category_header hdicon i-pencil">', $txt['levgal_stats_top_items_comments'], '</h2>
+				<div class="stats">
 					<canvas id="topComments"></canvas>
 				</div>';
 
@@ -142,7 +142,7 @@ function getChartData($stats, $num = 'count', $usePercent = false)
 			$data[$i] = !empty($value[$num]) ? removeComma($value[$num]) : '0';
 		}
 
-		$labels[$i] = "'" . Util::shorten_text((isset($value['real_name']) ? $value['real_name'] : strip_tags($value['item'])), 26, true, '...', true, 0) . "'";
+		$labels[$i] = "'" . Util::shorten_text(($value['real_name'] ?? strip_tags($value['item'])), 26, true, '...', true, 0) . "'";
 		$tooltips[$i] = "'" . $value[$num] . "'";
 		$links[$i] = $value['link'] ?? '';
 	}
