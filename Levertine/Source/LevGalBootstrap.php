@@ -810,11 +810,10 @@ class LevGalBootstrap
 	 * gallery tags to Levgal.  Currently only supports SMG tag conversion.
 	 *
 	 * @param string $message The bbc message to be pre-parsed, passed by reference
-	 * @param bool $previewing Whether the message is being previewed or not.
 	 *
 	 * @return void
 	 */
-	public static function hookPreParsebbc(&$message, $previewing)
+	public static function hookPreParsebbc(&$message)
 	{
 		global $modSettings;
 
@@ -824,15 +823,20 @@ class LevGalBootstrap
 			return;
 		}
 
-		// Don't render tags in code blocks
-		PreparseCode::instance('')->preparsecode($message, $previewing);
+		$preparse = PreparseCode::instance('');
 
-		// Check for other gallery tags and convert them
+		// Avoid stale tokens from earlier calls on the singleton.
+		$preparse->code_blocks = [];
+
+		// Do not render tags inside code blocks
+		$message = $preparse->tokenizeCodeBlocks($message);
+
 		$lgalOtherEmbeds = new Embed();
 		$lgalOtherEmbeds->convertSMG($message);
 
-		// Back we go
-		PreparseCode::instance('')->un_preparsecode($message);
+		$message = $preparse->restoreCodeBlocks($message);
+
+		$preparse->code_blocks = [];
 	}
 
 	/**
