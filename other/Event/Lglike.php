@@ -47,10 +47,17 @@ class Lglike extends AbstractEventBoardAccess
 
 			$item_details = $itemModel->getItemInfoById($row['id_target']);
 
+			// The item may have been deleted
+			if (empty($item_details) || !is_array($item_details) || empty($item_details['id_album']))
+			{
+				unset($mentions[$key]);
+				continue;
+			}
+
 			// These are associated to gallery items and require album permission checks
 			$current_album = new Album();
-			$current_album->getAlbumById($item_details['id_album']);
-			if ($item_details['approved'] && $current_album->isVisible())
+			$album_details = $current_album->getAlbumById($item_details['id_album']);
+			if (!empty($album_details) && !empty($item_details['approved']) && $current_album->isVisible())
 			{
 				$details = 'lgread=' . $row['id_mention'] . '/' . $context['session_var'] . '=' . $context['session_id'] . '/';
 
