@@ -122,8 +122,8 @@ class ManageLevGalPerms extends AbstractController
 
 		$config_vars = [
 			['title', 'levgal_perms_general'],
-			['permissions', 'lgal_view'],
-			['permissions', 'lgal_manage', 'collapsed' => true, 'subtext' => $txt['lgal_manage_note']],
+			['permissions', 'lgal_view','collapsed' => true],
+			['permissions', 'lgal_manage', 'subtext' => $txt['lgal_manage_note']],
 			['title', 'levgal_perms_album'],
 			['permissions', 'lgal_adduseralbum'],
 			['permissions', 'lgal_addgroupalbum'],
