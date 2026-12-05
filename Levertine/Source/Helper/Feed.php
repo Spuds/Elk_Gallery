@@ -44,7 +44,7 @@ class Feed
 
 	public function outputFeed()
 	{
-		global $context, $boardurl, $scripturl;
+		global $context, $boardurl, $scripturl, $modSettings;
 
 		$this->fixBuffers();
 		$this->issueHeader();
@@ -63,7 +63,7 @@ class Feed
 	<link rel="alternate" type="text/html" href="', $this->alternateUrl, '" />
 	<link rel="self" type="application/atom+xml" href="', $this->selfUrl, '" />
 	<id>', !empty($this->id) ? $this->id : $this->alternateUrl, '</id>
-	<icon>', $boardurl, '/favicon.ico</icon>
+ <icon>', !empty($modSettings['favicon_icon']) ? $modSettings['favicon_icon'] : $boardurl . '/favicon.ico', '</icon>
 	<updated>', $this->getTimestamp($this->updated), '</updated>
 	<author>
 		<name>', strip_tags(un_htmlspecialchars($context['forum_name'])), '</name>
