@@ -161,13 +161,13 @@ class AlbumList
 				{
 					// Everyone can see guests albums.
 					case 'guests':
-						$temp[] = $row['id_album'];
+						$temp[] = (int) $row['id_album'];
 						break;
 					// Only if the relevant user is not a guest can they see this album.
 					case 'members':
 						if (empty(User::$info['is_guest']))
 						{
-							$temp[] = $row['id_album'];
+							$temp[] = (int) $row['id_album'];
 						}
 						break;
 					// So there's groups. Managers and owners need to get a free pass though.
@@ -175,7 +175,7 @@ class AlbumList
 					case 'custom':
 						if (count(array_intersect($groups, $row['perms']['groups'])) > 0)
 						{
-							$temp[] = $row['id_album'];
+							$temp[] = (int) $row['id_album'];
 						}
 						break;
 					// Just the owners (and managers but we already checked them) falling through from custom.
@@ -184,11 +184,11 @@ class AlbumList
 						{
 							if (isset($row['owner_cache']['member']) && in_array(User::$info['id'], $row['owner_cache']['member'], true))
 							{
-								$temp[] = $row['id_album'];
+								$temp[] = (int) $row['id_album'];
 							}
 							elseif (isset($row['owner_cache']['group']) && count(array_intersect($row['owner_cache']['group'], $groups)) > 0)
 							{
-								$temp[] = $row['id_album'];
+								$temp[] = (int) $row['id_album'];
 							}
 						}
 						break;
