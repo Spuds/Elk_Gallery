@@ -1061,6 +1061,7 @@ class Item extends File
 		Cache::instance()->remove('lgal_itemlist_a' . $id_album);
 		Cache::instance()->remove('lgal_itemlist_a' . $id_album . '_all');
 		Cache::instance()->remove('lgal_itemlist_a' . $id_album . '_guest');
+		Cache::instance()->remove('lgal_itemlist_a' . $id_album . '_imgs');
 
 		return true;
 	}
@@ -1143,6 +1144,7 @@ class Item extends File
 			Cache::instance()->remove('lgal_itemlist_a' . $item_info['id_album']);
 			Cache::instance()->remove('lgal_itemlist_a' . $item_info['id_album'] . '_all');
 			Cache::instance()->remove('lgal_itemlist_a' . $item_info['id_album'] . '_guest');
+			Cache::instance()->remove('lgal_itemlist_a' . $item_info['id_album'] . '_imgs');
 		}
 
 		return $id;
@@ -1257,6 +1259,7 @@ class Item extends File
 				Cache::instance()->remove('lgal_itemlist_a' . $this->current_item['id_album']);
 				Cache::instance()->remove('lgal_itemlist_a' . $this->current_item['id_album'] . '_all');
 				Cache::instance()->remove('lgal_itemlist_a' . $this->current_item['id_album'] . '_guest');
+				Cache::instance()->remove('lgal_itemlist_a' . $this->current_item['id_album'] . '_imgs');
 			}
 		}
 
