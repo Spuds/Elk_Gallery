@@ -11,6 +11,7 @@ namespace Addons\Levertine\Source\Model;
 
 use Addons\Levertine\Source\LevGalBootstrap;
 use BBC\ParserWrapper;
+use ElkArte\Cache\Cache;
 use ElkArte\User;
 
 /**
@@ -222,6 +223,85 @@ class ItemList
 		}
 
 		return $this->getItemList(['mime_type LIKE "image/%" AND id_album = {int:id_album}'], ['id_album' => $album], $order, $qty);
+	}
+
+	/**
+	 * Returns the images of an album as a lightweight list, suitable for slideshows
+	 * and other listings that only need the item identity, not its files.
+	 *
+	 * - No filesystem access: thumbnails and previews are not probed and no
+	 *   getimagesize() calls are made, only the stored original dimensions are returned
+	 * - The album contents are cached, so only the first request pays for the query
+	 * - A random order is applied after the cache so the album list stays reusable
+	 *
+	 * @param int $album
+	 * @param int $qty number of items to return, 0 for all of them
+	 *
+	 * @return array
+	 */
+	public function getImageListForAlbum($album, $qty = 0)
+	{
+		$album = (int) $album;
+		if (empty($album))
+		{
+			return [];
+		}
+
+		// Managers see everything, everyone else only what their albums allow
+		if (!allowedTo('lgal_manage'))
+		{
+			$this->getAlbumListModel();
+			$visible_albums = array_map('intval', (array) $this->album_list_model->getVisibleAlbums());
+			if (empty($visible_albums) || !in_array($album, $visible_albums, true))
+			{
+				return [];
+			}
+		}
+
+		$db = database();
+
+		$cache_key = 'lgal_itemlist_a' . $album . '_imgs';
+		$cache_ttl = 300;
+		if (($items = Cache::instance()->get($cache_key, $cache_ttl)) === null)
+		{
+			$items = [];
+			$request = $db->query('', '
+				SELECT 
+					id_item, item_slug, item_name, width, height
+				FROM {db_prefix}lgal_items
+				WHERE id_album = {int:album}
+					AND approved = {int:approved}
+					AND mime_type LIKE {string:mime}
+				ORDER BY time_added DESC',
+				[
+					'album' => $album,
+					'approved' => 1,
+					'mime' => 'image/%',
+				]
+			);
+			while ($row = $request->fetch_assoc())
+			{
+				$items[] = [
+					'id_item' => (int) $row['id_item'],
+					'item_slug' => $row['item_slug'],
+					'item_name' => $row['item_name'],
+					'width' => (int) $row['width'],
+					'height' => (int) $row['height'],
+				];
+			}
+			$request->free_result();
+
+			Cache::instance()->put($cache_key, $items, $cache_ttl);
+		}
+
+		// Random order is applied to the (cached) album contents, not to the query
+		if ($qty > 0)
+		{
+			shuffle($items);
+			$items = array_slice($items, 0, $qty);
+		}
+
+		return $items;
 	}
 
 	protected function getItemList($criteria = [], $values = [], $order = 'id_item DESC', $qty = 4)
