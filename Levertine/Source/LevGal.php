@@ -26,7 +26,7 @@ class LevGal extends AbstractController
 
 	public function Media()
 	{
-		global $txt;
+		global $txt, $modSettings;
 
 		// For things we will want within the gallery.
 		Txt::load('Levertine/LevGal');
@@ -51,7 +51,7 @@ class LevGal extends AbstractController
 		{
 			// Check it's valid and attempt to load it. Remember we can't load the abstract class,
 			// better not do that.
-			if (preg_match('~^[a-z]+$~i', $_GET['sa']) && strtolower($_GET['sa']) !== 'abstract')
+			if (is_string($_GET['sa']) && preg_match('~^[a-z]+$~i', $_GET['sa']) && strtolower($_GET['sa']) !== 'abstract')
 			{
 				$action = ucfirst(strtolower($_GET['sa']));
 			}
@@ -61,12 +61,24 @@ class LevGal extends AbstractController
 			}
 		}
 
+		// Old Aeva Media / SMF Media Gallery URLs, e.g. ?action=media;sa=media;in=123.
+		// While we are rendering the other gallery's content, keep those links working.
+		if (!empty($modSettings['lgal_import_rendering']))
+		{
+			$this->routeLegacyUrl();
+		}
+
 		// So it's probably legitimate. Let's try to load it.
+		$class = '\Addons\Levertine\Source\Action\\' . $action;
+		if (!class_exists($class))
+		{
+			Http::fatalError('levgal_invalid_action');
+		}
+
 		try
 		{
-			$class = '\Addons\Levertine\Source\Action\\' . $action;
 			$handler = new $class();
-			$sub_action = isset($_GET['sub']) && preg_match('~^[a-z_]+$~i', $_GET['sub']) ? ucfirst(strtolower($_GET['sub'])) : 'Index';
+			$sub_action = isset($_GET['sub']) && is_string($_GET['sub']) && preg_match('~^[a-z_]+$~i', $_GET['sub']) ? ucfirst(strtolower($_GET['sub'])) : 'Index';
 			$method = 'action' . $sub_action;
 
 			if (method_exists($handler, $method))
@@ -83,6 +95,50 @@ class LevGal extends AbstractController
 			// This means it wasn't a valid class.
 			Http::fatalError('levgal_invalid_action');
 		}
+	}
+
+	/**
+	 * Maps legacy Aeva Media / SMF Media Gallery URLs onto their LevGal equivalents.
+	 *
+	 * Aeva used ?action=media;sa=media;in=123 for the file itself, ?action=media;sa=item;in=123
+	 * for the item page and ?action=media;sa=album;in=123 for an album. LevGal uses the pretty
+	 * routes ?media/file/123/, ?media/item/123/ and ?media/album/123/ instead.
+	 *
+	 * @return void
+	 */
+	protected function routeLegacyUrl()
+	{
+		global $scripturl;
+
+		$legacy = [
+			'media' => 'file',
+			'item' => 'item',
+			'album' => 'album',
+		];
+
+		$sa = isset($_GET['sa']) && is_string($_GET['sa']) ? strtolower($_GET['sa']) : '';
+		$item = $_GET['in'] ?? null;
+
+		if (!isset($legacy[$sa]) || !is_string($item) || !ctype_digit($item) || (int) $item < 1)
+		{
+			return;
+		}
+
+		// Aeva requested other sizes with a flag on the same URL, LevGal uses a sub action.
+		$sub = '';
+		if ($sa === 'media')
+		{
+			foreach (['thumb', 'preview', 'download'] as $view)
+			{
+				if (isset($_GET[$view]))
+				{
+					$sub = $view . '/';
+					break;
+				}
+			}
+		}
+
+		Http::hardRedirect($scripturl . '?media/' . $legacy[$sa] . '/' . (int) $item . '/' . $sub);
 	}
 }
 
